@@ -69,3 +69,48 @@ class Recipe:
         for ingredient in self.ingredients:
             text += f"\n{ingredient}"
         return text
+
+
+class ShoppingList:
+    def __init__(self):
+        self._items = []
+
+    def add_recipe(self, recipe: Recipe, portions: float):
+        if portions <= 0:
+            raise ValueError("Количество порций должно быть положительным")
+        scaled_recipe = recipe.scale(portions)
+        for ingredient in scaled_recipe.ingredients:
+            self._items.append((ingredient, recipe.title))
+    
+    def remove_recipe(self, title: str):
+        self._items = [
+            item
+            for item in self._items
+            if item[1] != title
+        ]
+    
+    def get_list(self):
+        ingredients_dict = {}
+
+        for item in self._items:
+            ingredient = item[0]
+            key = (ingredient.name, ingredient.unit)
+
+            if key in ingredients_dict:
+                ingredients_dict[key] += ingredient.quantity
+            else:
+                ingredients_dict[key] = ingredient.quantity
+        
+        result = []
+
+        for key, quantity in ingredients_dict.items():
+            name, unit = key
+            result.append(Ingredient(name, quantity, unit))
+
+        result.sort(key=lambda ingredient: ingredient.name)
+        return result
+    
+    def __add__(self, other):
+        new_shopping_list = ShoppingList()
+        new_shopping_list._items = self._items + other._items
+        return new_shopping_list
