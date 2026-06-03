@@ -114,3 +114,17 @@ class ShoppingList:
         new_shopping_list = ShoppingList()
         new_shopping_list._items = self._items + other._items
         return new_shopping_list
+
+
+class DietaryRecipe(Recipe):
+    def __init__(self, title: str, diet_type: str, ingredients=None):
+        super().__init__(title, ingredients)
+        self.diet_type = diet_type
+    
+    def scale(self, ratio):
+        scaled_recipe = super().scale(ratio)
+        return DietaryRecipe(scaled_recipe.title, self.diet_type, scaled_recipe.ingredients)
+    
+    def __str__(self):
+        parent_text = super().__str__()
+        return f"[{self.diet_type}] {parent_text}"
