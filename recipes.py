@@ -44,6 +44,23 @@ class Recipe:
                 return
         self.ingredients.append(ingredient)
 
+    @staticmethod
+    def is_valid_ratio(ratio):
+        return isinstance(ratio, (int, float)) and ratio > 0
+
+    def scale(self, ratio: float):
+        if not self.is_valid_ratio(ratio):
+            raise ValueError("Коэффициент масштабирования должен быть положительным")
+        scaled_recipe = Recipe(self.title)
+        for ingredient in self.ingredients:
+            scaled_ingredient = Ingredient(
+                ingredient.name,
+                ingredient.quantity * ratio,
+                ingredient.unit,
+            )
+            scaled_recipe.add_ingredient(scaled_ingredient)
+        return scaled_recipe
+
     def __len__(self):
         return len(self.ingredients)
 
