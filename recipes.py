@@ -27,3 +27,28 @@ class Ingredient:
         if self.name == other.name and self.unit == other.unit:
             return True
         return False
+
+
+class Recipe:
+    def __init__(self, title: str, ingredients=None):
+        self.title = title
+        self.ingredients = []
+        if ingredients is not None:
+            for ingredient in ingredients:
+                self.add_ingredient(ingredient)
+
+    def add_ingredient(self, ingredient):
+        for existing_ingredient in self.ingredients:
+            if existing_ingredient == ingredient:
+                existing_ingredient.quantity += ingredient.quantity
+                return
+        self.ingredients.append(ingredient)
+
+    def __len__(self):
+        return len(self.ingredients)
+
+    def __str__(self):
+        text = f"{self.title}:"
+        for ingredient in self.ingredients:
+            text += f"\n{ingredient}"
+        return text
